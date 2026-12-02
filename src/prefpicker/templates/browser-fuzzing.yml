@@ -495,12 +495,6 @@ pref:
     variants:
       default:
       - true
-  dom.webserial.enabled:
-    review_on_close:
-    - 2029625
-    variants:
-      default:
-      - true
   dom.webserial.gated:
     variants:
       default:
