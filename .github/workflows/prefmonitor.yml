@@ -8,15 +8,17 @@ jobs:
   build:
     name: Run prefmonitor
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency: prefmonitor
     steps:
-      - name: Checkout prefpicker
-        uses: actions/checkout@v7
-        with:
-          path: prefpicker
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - run: |
-          pip install ./prefpicker
-          pip install git+https://github.com/MozillaSecurity/prefpicker-monitor.git
-          python -m prefmonitor --log-level DEBUG --token ${{ secrets.GITHUB_TOKEN }}
+      - name: Install Prefmonitor
+        run: pip install git+https://github.com/MozillaSecurity/prefpicker-monitor.git
+      - name: Check prefs and open pull requests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m prefmonitor --log-level DEBUG
