@@ -940,12 +940,6 @@ pref:
     variants:
       default:
       - null
-  media.webspeech.recognition.enable:
-    review_on_close:
-    - 1940906
-    variants:
-      default:
-      - true
   media.webspeech.recognition.model-download.prompt.testing:
     variants:
       default:
