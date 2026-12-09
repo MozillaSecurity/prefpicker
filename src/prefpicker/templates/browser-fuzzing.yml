@@ -440,10 +440,6 @@ pref:
     variants:
       default:
       - true
-  dom.textMetrics.fontBoundingBox.enabled:
-    variants:
-      default:
-      - true
   dom.vr.enabled:
     variants:
       default:
