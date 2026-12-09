@@ -53,10 +53,6 @@ pref:
       default:
       - false
       - true
-  browser.EULA.override:
-    variants:
-      default:
-      - true
   browser.aboutwelcome.enabled:
     variants:
       default:
