@@ -824,11 +824,6 @@ pref:
     variants:
       default:
       - true
-  # Enable @-moz-document
-  layout.css.moz-document.content.enabled:
-    variants:
-      default:
-      - true
   layout.css.stylo-local-work-queue.in-main-thread:
     variants:
       default:
