@@ -117,6 +117,16 @@ pref:
     variants:
       default:
       - true
+  # randomly enable private browsing mode
+  browser.privatebrowsing.autostart:
+    variants:
+      code-review:
+      - null
+      default:
+      - null
+      - null
+      - null
+      - true
   # Disable region detection network fetch
   browser.region.network.url:
     variants:
