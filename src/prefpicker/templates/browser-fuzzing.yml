@@ -885,10 +885,6 @@ pref:
     variants:
       default:
       - true
-  media.eme.hdcp-policy-check.enabled:
-    variants:
-      default:
-      - true
   # no plans to ship
   media.getusermedia.audiocapture.enabled:
     review_on_close:
