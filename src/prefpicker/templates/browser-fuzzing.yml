@@ -820,10 +820,6 @@ pref:
     variants:
       default:
       - true
-  layout.css.backdrop-filter.enabled:
-    variants:
-      default:
-      - true
   layout.css.heading-selector.enabled:
     review_on_close:
     - 1997601
