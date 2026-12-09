@@ -432,10 +432,6 @@ pref:
     variants:
       default:
       - 0
-  dom.textMetrics.baselines.enabled:
-    variants:
-      default:
-      - true
   dom.vr.enabled:
     variants:
       default:
