@@ -536,11 +536,6 @@ pref:
     variants:
       default:
       - false
-  # Disable built-in WebExtensions to avoid 'context not found' spam
-  extensions.webcompat.enabled:
-    variants:
-      default:
-      - false
   fission.autostart:
     variants:
       default:
