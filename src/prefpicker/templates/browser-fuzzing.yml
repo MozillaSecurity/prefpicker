@@ -195,12 +195,6 @@ pref:
     variants:
       default:
       - 0
-  browser.tabs.remote.autostart:
-    variants:
-      default:
-      - null
-      no-e10s:
-      - false
   browser.tabs.warnOnClose:
     variants:
       default:
@@ -1142,7 +1136,6 @@ variant:
 - code-review
 - gc-parallel
 - jit
-- no-e10s
 - no-fission
 - vr
 - webgpu-win
