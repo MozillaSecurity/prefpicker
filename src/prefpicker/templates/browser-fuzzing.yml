@@ -436,10 +436,6 @@ pref:
     variants:
       default:
       - true
-  dom.textMetrics.emHeight.enabled:
-    variants:
-      default:
-      - true
   dom.vr.enabled:
     variants:
       default:
