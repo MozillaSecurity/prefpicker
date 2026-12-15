@@ -458,6 +458,12 @@ pref:
       - null
       vr:
       - true
+  dom.webcrypto.mldsa.enabled:
+    review_on_close:
+    - 2105915
+    variants:
+      default:
+      - true
   dom.webgpu.wgpu-backend:
     variants:
       default:
