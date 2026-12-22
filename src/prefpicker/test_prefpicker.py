@@ -81,6 +81,54 @@ def test_prefpicker_01(tmp_path):
             {"variant": [], "pref": {"a.b": {"variants": {"default": [1.11]}}}},
             r"unsupported datatype 'float' \(a\.b\)",
         ),
+        # pref disabled is not a list
+        (
+            {
+                "variant": [],
+                "pref": {"a.b": {"disabled": 1, "variants": {"default": [1]}}},
+            },
+            r"'a\.b' disabled is not a list",
+        ),
+        # pref disabled is null
+        (
+            {
+                "variant": [],
+                "pref": {"a.b": {"disabled": None, "variants": {"default": [1]}}},
+            },
+            r"'a\.b' disabled is not a list",
+        ),
+        # pref disabled is empty
+        (
+            {
+                "variant": [],
+                "pref": {"a.b": {"disabled": [], "variants": {"default": [1]}}},
+            },
+            r"'a\.b' disabled is empty",
+        ),
+        # pref disabled entry is not an integer
+        (
+            {
+                "variant": [],
+                "pref": {"a.b": {"disabled": ["1"], "variants": {"default": [1]}}},
+            },
+            r"'a\.b' disabled entry must be an integer",
+        ),
+        # pref disabled entry is a bool
+        (
+            {
+                "variant": [],
+                "pref": {"a.b": {"disabled": [True], "variants": {"default": [1]}}},
+            },
+            r"'a\.b' disabled entry must be an integer",
+        ),
+        # disabled pref still has its variants validated
+        (
+            {
+                "variant": [],
+                "pref": {"a.b": {"disabled": [1], "variants": {"default": []}}},
+            },
+            r"'default' in 'a\.b' is empty",
+        ),
     ],
 )
 def test_prefpicker_02(data, msg):
@@ -357,3 +405,38 @@ def test_prefpicker_13(tmp_path):
     assert "// 'test.b' defined by --json override" in prefs_data
     # None values from JSON-only prefs should be skipped
     assert "test.skip" not in prefs_data
+
+
+def test_prefpicker_14(tmp_path):
+    """test PrefPicker.load_template() with a disabled pref"""
+    yml = tmp_path / "test.yml"
+    yml.write_text(
+        """
+        variant: [alt]
+        pref:
+          test.a:
+            disabled:
+            - 1
+            variants:
+              default: [1]
+              alt: [2]
+          test.b:
+            variants:
+              default: [3]"""
+    )
+    picker = PrefPicker.load_template(yml)
+    # 'alt' is only used by the disabled pref but is still a valid variant
+    assert picker.variants == {"default", "alt"}
+    # disabled pref is not loaded, enabled pref is
+    assert "test.a" not in picker.prefs
+    assert "test.b" in picker.prefs
+    prefs = tmp_path / "prefs.js"
+    picker.create_prefsjs(prefs)
+    prefs_data = prefs.read_text()
+    assert "test.a" not in prefs_data
+    assert 'user_pref("test.b", 3);' in prefs_data
+    # additional_prefs can still set the disabled pref
+    picker.create_prefsjs(prefs, variant="alt", additional_prefs={"test.a": 99})
+    prefs_data = prefs.read_text()
+    assert 'user_pref("test.a", 99);' in prefs_data
+    assert "// 'test.a' defined by --json (not in template)" in prefs_data

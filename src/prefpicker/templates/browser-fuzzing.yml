@@ -114,16 +114,17 @@ pref:
       default:
       - true
   # randomly enable private browsing mode
-  # NOTE: disabled until bug 2104005 is resolved
-  #browser.privatebrowsing.autostart:
-  #  variants:
-  #    code-review:
-  #    - null
-  #    default:
-  #    - null
-  #    - null
-  #    - null
-  #    - true
+  browser.privatebrowsing.autostart:
+    disabled:
+    - 2104005
+    variants:
+      code-review:
+      - null
+      default:
+      - null
+      - null
+      - null
+      - true
   # Disable region detection network fetch
   browser.region.network.url:
     variants:
