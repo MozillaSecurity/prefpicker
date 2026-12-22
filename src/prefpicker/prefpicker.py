@@ -211,6 +211,9 @@ class PrefPicker:  # pylint: disable=missing-docstring
         picker.variants = set(raw_prefs["variant"] + ["default"])
         # only add relevant parts
         for pref, parts in raw_prefs["pref"].items():
+            # disabled prefs are not written to the output
+            if "disabled" in parts:
+                continue
             picker.prefs[pref] = {"variants": parts["variants"]}
         return picker
 
@@ -269,6 +272,17 @@ class PrefPicker:  # pylint: disable=missing-docstring
                 raise SourceDataError(f"{pref!r} is missing 'variants' dict")
             if "default" not in variants:
                 raise SourceDataError(f"{pref!r} is missing 'default' variant")
+            if "disabled" in keys:
+                disabled = keys["disabled"]
+                if not isinstance(disabled, list):
+                    raise SourceDataError(f"{pref!r} disabled is not a list")
+                if not disabled:
+                    raise SourceDataError(f"{pref!r} disabled is empty")
+                for bug_id in disabled:
+                    if not isinstance(bug_id, int) or isinstance(bug_id, bool):
+                        raise SourceDataError(
+                            f"{pref!r} disabled entry must be an integer"
+                        )
             # verify variants
             for variant in variants:
                 if variant not in valid_variants:

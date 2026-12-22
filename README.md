@@ -20,6 +20,8 @@ Valid prefs can be found in [all.js](https://hg.mozilla.org/mozilla-central/file
 
 __**review_on_close**__ is optional. It is a list of relevant Bugzilla IDs used to help avoid obsolete entries. When all bugs in the list are closed the entry will be reviewed and removed if appropriate.
 
+__**disabled**__ is optional. A list of Bugzilla IDs that block using a pref.
+
 _**value**_ can be a `bool`, `int`, `string` or `null`. Adding multiple potential values is possible.
 When multiple values are present one is chosen at random when generating the output.
 Using a value of `null` will exclude the pref from the prefs.js file (acts as browser default).
@@ -41,6 +43,8 @@ pref:
   pref.name:          # unquoted name of the pref used in prefs.js
     review_on_close:  # optional
     - 123456
+    disabled:         # optional
+    - 123456          # bug ID that caused the pref to be disabled
     variants:
       default:        # variant definition, default is required
       - 0             # potential value

@@ -28,6 +28,13 @@
                 "default"
               ]
             },
+            "disabled": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer"
+              }
+            },
             "review_on_close": {
               "type": "array",
               "minItems": 1,
